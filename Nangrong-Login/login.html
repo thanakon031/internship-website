@@ -51,7 +51,7 @@ document.getElementById('fill').addEventListener('click', () => {
 form.addEventListener('submit', event => {
   event.preventDefault();
   if (username.value.trim() === 'student' && password.value === 'NRT2026') {
-    location.assign('./index.html');
+    location.assign('../index.html');
     return;
   }
   error.textContent = 'ชื่อผู้ใช้หรือรหัสผ่านไม่ตรงกับบัญชีสาธิต กรุณาลองอีกครั้ง';
