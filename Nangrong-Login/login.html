@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="th">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>เข้าสู่ระบบ | หนังสือฝึกงานอิเล็กทรอนิกส์</title>
+<style>
+* { box-sizing:border-box }
+body { margin:0; background:#f6f3ee; color:#302b29; font:16px/1.65 "Noto Sans Thai",Tahoma,sans-serif }
+header { background:white; border-bottom:1px solid #ded7ce; padding:18px max(6vw,20px); display:flex; align-items:center; gap:14px }
+header img { width:52px; height:54px; object-fit:contain }
+header strong, header small { display:block }
+header small { color:#695e58 }
+main { margin:clamp(28px,8vh,90px) auto; width:min(940px,92%); display:grid; grid-template-columns:1fr 1fr; border:1px solid #e2d8cf; border-radius:18px; overflow:hidden; background:white; box-shadow:0 18px 55px #4523210c }
+.cover { background:linear-gradient(135deg,#721830,#481020); color:#fffbef; padding:clamp(25px,4vw,52px); display:flex; flex-direction:column; justify-content:center; border-left:10px solid #481020 }
+.cover img { width:90px; height:90px; padding:9px; background:#fffaf2; object-fit:contain; border-radius:50% }
+h1 { font-size:clamp(28px,3.6vw,44px); line-height:1.35; margin:24px 0 12px }
+.cover p { margin:0; color:#f3dce0 }
+form { padding:clamp(24px,4vw,50px) }
+h2 { margin:0 0 6px; font-size:28px }
+.note { color:#665c57; margin:0 0 22px }
+label { display:block; font-weight:600; margin:16px 0 6px }
+input { width:100%; padding:12px; font:inherit; border:1px solid #b9aaa6; border-radius:8px }
+button { font:inherit; cursor:pointer; border-radius:8px }
+.submit { width:100%; padding:12px; background:#741c34; color:white; font-weight:bold; border:0; margin-top:18px }
+.demo { background:#faf6f1; padding:14px; margin-top:20px; border-radius:8px; font-size:14px }
+.demo button { border:0; background:transparent; color:#781a35; text-decoration:underline; padding:5px 0 }
+:focus-visible { outline:3px solid #ae7625; outline-offset:3px }
+#error { color:#9c1731; margin:8px 0 0 }
+@media(max-width:680px){ main { grid-template-columns:1fr } .cover { padding:20px 24px } .cover img { display:none } h1 { margin:0 0 5px; font-size:26px } }
+</style>
+<header><img src="college-logo.png" alt="ตราวิทยาลัยเทคนิคนางรอง"><div><strong>วิทยาลัยเทคนิคนางรอง</strong><small>งานอาชีวศึกษาระบบทวิภาคี</small></div></header>
+<main>
+<section class="cover"><img src="college-logo.png" alt=""><h1>หนังสือฝึกงาน<br>อิเล็กทรอนิกส์</h1><p>คู่มือการฝึกอาชีพ ข้อมูลสถานประกอบการ<br>และบันทึกการฝึกงานประจำวัน</p></section>
+<form id="login"><h2>เข้าสู่ระบบ</h2><p class="note">ใช้บัญชีสาธิตด้านล่างเพื่อเปิดสมุดฝึกงาน</p>
+<label for="username">ชื่อผู้ใช้สาธิต</label><input id="username" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+<label for="password">รหัสผ่านสาธิต</label><input id="password" type="password" autocomplete="off" required>
+<p id="error" role="alert"></p><button class="submit" type="submit">เข้าสู่สมุดฝึกงาน</button>
+<div class="demo">ชื่อผู้ใช้ <b>student</b> · รหัสผ่าน <b>NRT2026</b><br><button id="fill" type="button">กรอกบัญชีสาธิตให้ฉัน</button></div></form>
+</main>
+<script>
+const form = document.getElementById('login');
+const username = document.getElementById('username');
+const password = document.getElementById('password');
+const error = document.getElementById('error');
+document.getElementById('fill').addEventListener('click', () => {
+  username.value = 'student';
+  password.value = 'NRT2026';
+  error.textContent = '';
+  form.querySelector('.submit').focus();
+});
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  if (username.value.trim() === 'student' && password.value === 'NRT2026') {
+    location.assign('./index.html');
+    return;
+  }
+  error.textContent = 'ชื่อผู้ใช้หรือรหัสผ่านไม่ตรงกับบัญชีสาธิต กรุณาลองอีกครั้ง';
+  password.focus();
+});
+</script>
+</html>
